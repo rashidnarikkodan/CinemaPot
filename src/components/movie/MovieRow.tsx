@@ -2,7 +2,7 @@ import type { MovieRow as MovieRowType } from "../../types/row";
 
 import MovieCard from "../movie/MovieCard";
 import Skeleton from "../common/Skeleton";
-import { ChevronLeft, ChevronRight, Flame, Film, Tv, Star, Gem, Globe, Shield, Smile, Ghost, Rocket, Trophy, PlayCircle, Compass, History } from "lucide-react";
+import { ChevronLeft, ChevronRight, Flame, Film, Tv, Star, Gem, Globe, Shield, Smile, Ghost, Rocket, Trophy, PlayCircle, Compass, History, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { getSeriesWatchUrl } from "../../utils/watchHistory";
 
@@ -10,6 +10,7 @@ type Props = {
   row: MovieRowType;
   isLoading: boolean;
   onClear?: () => void;
+  onRemoveItem?: (id: number, mediaType: "movie" | "tv") => void;
 };
 
 const getIconForTitle = (title?: string) => {
@@ -31,7 +32,7 @@ const getIconForTitle = (title?: string) => {
   return <Film className="h-5 w-5 text-zinc-300" />;
 };
 
-const MovieRow = ({ row, isLoading, onClear }: Props) => {
+const MovieRow = ({ row, isLoading, onClear, onRemoveItem }: Props) => {
   const navigate = useNavigate();
 
   const scroll = (direction: "left" | "right") => {
@@ -52,11 +53,13 @@ const MovieRow = ({ row, isLoading, onClear }: Props) => {
           </h2>
           {onClear && (
             <button
+              type="button"
               onClick={onClear}
-              className="ml-2 text-[11px] font-semibold text-zinc-400 hover:text-red-400 transition-colors uppercase tracking-wider px-2 py-0.5 rounded-md border border-white/10 hover:border-red-500/30"
-              title="Clear watch history"
+              className="ml-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.04] text-zinc-400 border border-white/10 backdrop-blur-sm transition-all duration-200 hover:bg-red-500/15 hover:text-red-400 hover:border-red-500/35 hover:scale-105 active:scale-95 cursor-pointer"
+              title="Clear all"
+              aria-label="Clear all"
             >
-              Clear
+              <Trash2 className="h-4 w-4" />
             </button>
           )}
         </div>
@@ -112,6 +115,11 @@ const MovieRow = ({ row, isLoading, onClear }: Props) => {
                     mediaType={itemMediaType}
                     season={(movie as any).season}
                     episode={(movie as any).episode}
+                    onRemove={
+                      onRemoveItem
+                        ? () => onRemoveItem(movie.id, itemMediaType)
+                        : undefined
+                    }
                     onClick={() => {
                       const targetUrl = itemMediaType === "tv"
                         ? getSeriesWatchUrl(movie.id)

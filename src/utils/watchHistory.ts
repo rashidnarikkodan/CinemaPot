@@ -175,6 +175,38 @@ export const addToWatchHistory = (item: WatchHistoryItem): void => {
 };
 
 /**
+ * Removes a single movie/series from the watch history in storage.
+ */
+export const removeFromWatchHistory = (
+  id: number | string,
+  mediaType?: "movie" | "tv"
+): void => {
+  try {
+    if (!id) return;
+    const current = getWatchHistory();
+    const updated = current.filter((m) =>
+      mediaType
+        ? !(String(m.id) === String(id) && m.media_type === mediaType)
+        : String(m.id) !== String(id)
+    );
+
+    if (updated.length === current.length) return;
+
+    if (updated.length === 0) {
+      localStorage.removeItem(WATCH_HISTORY_KEY);
+    } else {
+      localStorage.setItem(WATCH_HISTORY_KEY, JSON.stringify(updated));
+    }
+
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(WATCH_HISTORY_EVENT));
+    }
+  } catch {
+    // Ignore storage restriction errors
+  }
+};
+
+/**
  * Clears the watch history from storage.
  */
 export const clearWatchHistory = (): void => {
@@ -208,5 +240,9 @@ export const useWatchHistory = () => {
     };
   }, []);
 
-  return { history, clearHistory: clearWatchHistory };
+  return {
+    history,
+    clearHistory: clearWatchHistory,
+    removeFromHistory: removeFromWatchHistory,
+  };
 };

@@ -1,10 +1,10 @@
 import { useEffect, useState, useCallback } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
-import { Building2, Film, Tv, ChevronDown, Search, Flame, Star, Compass, History, Sparkles, Globe2 } from "lucide-react";
+import { Building2, Film, Tv, ChevronDown, Search, Flame, Star, Compass, History, Sparkles, Globe2, Trash2 } from "lucide-react";
 import Header from "../../components/common/Header";
 import { fetchMovies } from "../../utils/fetchMovies";
 import { searchMulti, getMoviesByCompany, searchByLanguage, getMoviesByLanguage } from "../../services/tmdb.service";
-import { getWatchHistory, getSeriesWatchUrl } from "../../utils/watchHistory";
+import { getWatchHistory, getSeriesWatchUrl, removeFromWatchHistory, clearWatchHistory } from "../../utils/watchHistory";
 import { POPULAR_LANGUAGES, getLanguageName } from "../../config/languages";
 import MovieCard from "../../components/movie/MovieCard";
 import Skeleton from "../../components/common/Skeleton";
@@ -47,6 +47,7 @@ const PageHeader = ({
   lang,
   total,
   loading = false,
+  onClearHistory,
 }: {
   query: string | null;
   type: string;
@@ -54,6 +55,7 @@ const PageHeader = ({
   lang: string | null;
   total: number;
   loading?: boolean;
+  onClearHistory?: () => void;
 }) => {
   let icon = type === "tv" ? <Tv size={22} className="text-blue-400" /> : <Film size={22} className="text-red-400" />;
   if (type === "all") {
@@ -99,7 +101,20 @@ const PageHeader = ({
     <div className="mb-8 md:mb-10 flex items-center gap-4">
       <span>{icon}</span>
       <div>
-        <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight">{title}</h1>
+        <div className="flex items-center gap-3">
+          <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight">{title}</h1>
+          {onClearHistory && total > 0 && (
+            <button
+              type="button"
+              onClick={onClearHistory}
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.04] text-zinc-400 border border-white/10 backdrop-blur-sm transition-all duration-200 hover:bg-red-500/15 hover:text-red-400 hover:border-red-500/35 hover:scale-105 active:scale-95 cursor-pointer"
+              title="Clear all"
+              aria-label="Clear all"
+            >
+              <Trash2 className="h-4 w-4" />
+            </button>
+          )}
+        </div>
         {loading ? (
           <div className="h-4 w-28 bg-white/5 rounded animate-pulse mt-1" />
         ) : (
@@ -294,6 +309,14 @@ const Browse = () => {
               lang={lang}
               total={movies.length}
               loading={loading}
+              onClearHistory={
+                sort === "history"
+                  ? () => {
+                      clearWatchHistory();
+                      setMovies([]);
+                    }
+                  : undefined
+              }
             />
 
             {/* Quick Language Filter Pills in Browse */}
@@ -373,6 +396,22 @@ const Browse = () => {
                       voteCount={movie.vote_count}
                       tmdbId={movie.id}
                       mediaType={media}
+                      onRemove={
+                        sort === "history"
+                          ? () => {
+                              removeFromWatchHistory(movie.id, media);
+                              setMovies((prev) =>
+                                prev.filter(
+                                  (m) =>
+                                    !(
+                                      String(m.id) === String(movie.id) &&
+                                      (m.media_type || (isCompanyMode ? "movie" : type)) === media
+                                    )
+                                )
+                              );
+                            }
+                          : undefined
+                      }
                       onClick={(id) => {
                         const targetUrl = media === "tv" ? getSeriesWatchUrl(id) : `/watch/${media}/${id}`;
                         navigate(targetUrl, {

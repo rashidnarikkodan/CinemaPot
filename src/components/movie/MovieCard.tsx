@@ -1,5 +1,5 @@
 import React, { memo } from "react";
-import { Star, TrendingUp, Users, Clock } from "lucide-react";
+import { Star, TrendingUp, Users, Clock, X } from "lucide-react";
 import { getMovieDetails, getTVDetails } from "../../services/tmdb.service";
 import { getSeriesProgress } from "../../utils/watchHistory";
 
@@ -15,6 +15,7 @@ interface MovieCardProps {
   tmdbId: number;
   mediaType?: "movie" | "tv";
   onClick?: (id: number) => void;
+  onRemove?: (id: number) => void;
   priority?: boolean; // For LCP optimization
   season?: number;
   episode?: number;
@@ -33,6 +34,7 @@ const MovieCard: React.FC<MovieCardProps> = memo(({
   popularity,
   voteCount,
   onClick,
+  onRemove,
   tmdbId,
   mediaType = "movie",
   priority = false,
@@ -139,6 +141,21 @@ const MovieCard: React.FC<MovieCardProps> = memo(({
           })()}
         </div>
       </div>
+
+        {onRemove && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onRemove(tmdbId);
+            }}
+            title="Remove from history"
+            aria-label={`Remove ${title} from watch history`}
+            className="absolute top-2.5 right-2.5 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-black/75 text-zinc-300 border border-white/15 backdrop-blur-md shadow-lg transition-all duration-200 hover:bg-red-600 hover:text-white hover:border-red-500 hover:scale-105 active:scale-95 cursor-pointer opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        )}
     </div>
 
       {/* C. Info Section */}

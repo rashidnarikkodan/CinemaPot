@@ -10,7 +10,7 @@ import type { MovieRow as MovieRowType } from "../../types/row";
  * to prevent network congestion and improve initial TBT.
  */
 const RowContainer = () => {
-  const { history, clearHistory } = useWatchHistory();
+  const { history, clearHistory, removeFromHistory } = useWatchHistory();
   const [rowsData, setRowsData] = useState<Record<number, MovieRowType>>({});
   const [loadingStates, setLoadingStates] = useState<Record<number, boolean>>({});
 
@@ -54,6 +54,7 @@ const RowContainer = () => {
           }}
           isLoading={false}
           onClear={clearHistory}
+          onRemoveItem={removeFromHistory}
         />
       )}
       {ROW_CONFIG.map((config, idx) => (
