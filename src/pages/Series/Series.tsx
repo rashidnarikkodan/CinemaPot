@@ -11,6 +11,7 @@ import { STREAM_SERVERS, getDefaultServerIndex, savePreferredServerIndex } from 
 import ServerSelect from "../Movie/components/ServerSelect";
 import { Play } from "lucide-react";
 import Skeleton from "../../components/common/Skeleton";
+import { useSEO } from "../../hooks/useSEO";
 
 interface Season {
   id: number;
@@ -98,6 +99,45 @@ const Series = () => {
   const [episode, setEpisode] = useState<number>(initialNumbers.episode);
   const [seasonData, setSeasonData] = useState<SeasonData | null>(null);
   const [isSeasonLoading, setIsSeasonLoading] = useState(false);
+
+  const seriesTitle = series?.name || series?.original_name || series?.title;
+  const seriesPoster = series?.backdrop_path
+    ? `https://image.tmdb.org/t/p/w1280${series.backdrop_path}`
+    : series?.poster_path
+      ? `https://image.tmdb.org/t/p/w780${series.poster_path}`
+      : null;
+
+  useSEO({
+    title: seriesTitle
+      ? `Watch ${seriesTitle} S${season} E${episode} - CinemaPot`
+      : "Watch Series - CinemaPot",
+    description:
+      series?.overview ||
+      "Stream TV series episodes on CinemaPot with automatic season and episode progress tracking.",
+    path: id ? `/watch/tv/${id}` : "/browse?type=tv",
+    image: seriesPoster,
+    type: "video.tv_show",
+    structuredData: seriesTitle
+      ? {
+          "@context": "https://schema.org",
+          "@type": "TVSeries",
+          name: seriesTitle,
+          description: series?.overview || undefined,
+          image: seriesPoster || undefined,
+          datePublished: series?.first_air_date || undefined,
+          ...(series?.vote_average
+            ? {
+                aggregateRating: {
+                  "@type": "AggregateRating",
+                  ratingValue: Number(series.vote_average.toFixed(1)),
+                  bestRating: 10,
+                  ratingCount: series.vote_count || 1,
+                },
+              }
+            : {}),
+        }
+      : null,
+  });
 
   // Sync state if id changes (like related series click)
   useEffect(() => {

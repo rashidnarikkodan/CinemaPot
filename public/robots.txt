@@ -1,0 +1,43 @@
+# Robots & AI Search Crawler Policy for CinemaPot
+# AI Agent summary: https://cinema-pot.vercel.app/llms.txt
+
+User-agent: *
+Allow: /
+Disallow: /offline.html
+
+# Major Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# AI Search & Assistant Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://cinema-pot.vercel.app/sitemap.xml

@@ -25,9 +25,14 @@ const HeroBanner = () => {
 
   useEffect(() => {
     const fetchMovie = async () => {
-      const m = await getRandomFeatured();
-      setMovie(m);
-      setLoading(false);
+      try {
+        const m = await getRandomFeatured();
+        setMovie(m);
+      } catch {
+        setMovie(null);
+      } finally {
+        setLoading(false);
+      }
     };
     fetchMovie();
   }, []);
@@ -39,9 +44,17 @@ const HeroBanner = () => {
     </>
   );
 
-  const desktopBg = `https://image.tmdb.org/t/p/original${movie?.backdrop_path || ""}`;
-  const mobileBg = movie?.poster_path 
-    ? `https://image.tmdb.org/t/p/original${movie.poster_path}` 
+  if (!movie) return (
+    <div className="pt-20 md:pt-24 bg-[#161616]">
+      <Header />
+    </div>
+  );
+
+  const desktopBg = movie.backdrop_path
+    ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`
+    : "";
+  const mobileBg = movie.poster_path
+    ? `https://image.tmdb.org/t/p/w780${movie.poster_path}`
     : desktopBg;
 
   return (

@@ -1,0 +1,31 @@
+# CinemaPot
+
+> CinemaPot is an installable Progressive Web App (PWA) for discovering and streaming trending movies, TV series, and regional-language cinema across Android, iOS, macOS, Windows, and Linux.
+
+- Canonical URL: https://cinema-pot.vercel.app/
+- Sitemap: https://cinema-pot.vercel.app/sitemap.xml
+- Web App Manifest: https://cinema-pot.vercel.app/manifest.webmanifest
+
+## Core Pages & URL Structure
+
+- [Home](https://cinema-pot.vercel.app/): Featured hero showcase, language quick-filter strip, recently watched row, and curated trending/popular rows.
+- [Browse Movies](https://cinema-pot.vercel.app/browse?type=movie): Full catalog of popular, trending, and top-rated movies.
+- [Browse TV Series](https://cinema-pot.vercel.app/browse?type=tv): Full catalog of popular, trending, and top-rated TV series.
+- [Trending Now](https://cinema-pot.vercel.app/browse?sort=trending): Currently trending movies and shows.
+- [New & Popular](https://cinema-pot.vercel.app/browse?sort=new): Latest movie releases and updates.
+- [Top Rated Movies](https://cinema-pot.vercel.app/browse?sort=top&type=movie): Highest-rated feature films.
+- [Top Rated Series](https://cinema-pot.vercel.app/browse?sort=top&type=tv): Critically acclaimed TV series.
+- [Explore by Language](https://cinema-pot.vercel.app/languages): Browse movies and series filtered by original spoken language and sorted by popularity, rating, or release date.
+- [Search](https://cinema-pot.vercel.app/browse?q={query}&type=all): Search movies, TV series, and production studios.
+
+## Deep Link Patterns
+
+- Movie details & stream page: `/watch/movie/{tmdb_id}`
+- TV series details & episode player: `/watch/tv/{tmdb_id}?season={season}&episode={episode}`
+- Language filter page: `/languages?lang={iso_639_1}` (supported highlights: `ml`, `hi`, `ta`, `te`, `en`, `kn`, `ko`, `ja`, `es`, `fr`, `de`, `ar`, `zh`, `it`)
+
+## Key Capabilities
+
+- Cross-platform standalone PWA with adaptive/maskable icons, offline shell fallback, and app update notifications.
+- Client-side watch history and per-series episode progress tracking.
+- Multi-language cinema discovery across Indian and international languages.

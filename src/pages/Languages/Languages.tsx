@@ -24,6 +24,7 @@ import {
 import { getMoviesByLanguage, searchByLanguage } from "../../services/tmdb.service";
 import { getSeriesWatchUrl } from "../../utils/watchHistory";
 import type { MovieDetails } from "../../types/movie";
+import { useSEO } from "../../hooks/useSEO";
 
 type MediaTypeFilter = "movie" | "tv" | "all";
 type SortOption = "popularity.desc" | "vote_average.desc" | "primary_release_date.desc";
@@ -52,6 +53,14 @@ const Languages = () => {
   const [totalResults, setTotalResults] = useState(0);
 
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const activeLanguageName = getLanguageName(selectedLanguage);
+  useSEO({
+    title: `${activeLanguageName} ${mediaType === "tv" ? "Series" : mediaType === "all" ? "Movies & Series" : "Movies"} - CinemaPot`,
+    description: `Watch popular, top-rated, and latest ${activeLanguageName} ${mediaType === "tv" ? "TV series" : "movies"} on CinemaPot.`,
+    path: `/languages?lang=${encodeURIComponent(selectedLanguage)}`,
+    noindex: Boolean(searchQuery.trim()),
+  });
 
   // Sync state when URL params change externally (e.g. Back/Forward)
   useEffect(() => {

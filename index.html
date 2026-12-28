@@ -2,48 +2,171 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
+    <title>CinemaPot - Free Movie &amp; Series Streaming</title>
     <meta
       name="description"
-      content="Watch movies online on CinemaPot. Browse trending movies, details, and streaming servers."
+      content="Watch trending movies and TV series on CinemaPot with multi-language discovery (Malayalam, Hindi, Tamil, Telugu, Korean, English &amp; more), watch history, and fast streaming."
     />
+    <meta
+      name="keywords"
+      content="CinemaPot, stream movies online, watch TV series, trending movies, Malayalam movies, Hindi movies, Tamil movies, Telugu movies, Korean dramas, PWA streaming"
+    />
+    <meta name="application-name" content="CinemaPot" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://cinema-pot.vercel.app/" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="text/markdown" title="CinemaPot AI Agent Guide (llms.txt)" href="/llms.txt" />
 
-    <meta property="og:title" content="CinemaPot" />
+    <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://cinema-pot.vercel.app" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>CinemaPot - Free Movie Streaming</title>
+    <meta property="og:site_name" content="CinemaPot" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CinemaPot - Free Movie &amp; Series Streaming" />
+    <meta
+      property="og:description"
+      content="Watch trending movies and TV series on CinemaPot with multi-language discovery, watch history, and fast streaming."
+    />
+    <meta property="og:url" content="https://cinema-pot.vercel.app/" />
+    <meta property="og:image" content="https://cinema-pot.vercel.app/icons/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CinemaPot - Stream Trending Movies and Series Anywhere" />
 
-    <!-- PWA & Mobile Web App Meta -->
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CinemaPot - Free Movie &amp; Series Streaming" />
+    <meta
+      name="twitter:description"
+      content="Watch trending movies and TV series on CinemaPot with multi-language discovery, watch history, and fast streaming."
+    />
+    <meta name="twitter:image" content="https://cinema-pot.vercel.app/icons/og-image.png" />
+    <meta name="twitter:image:alt" content="CinemaPot - Stream Trending Movies and Series Anywhere" />
+
+    <!-- PWA & Mobile Web App Identity -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="manifest" href="/manifest.json" />
+    <link rel="shortcut icon" href="/favicon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#0a0a0a" />
+    <meta name="background-color" content="#0a0a0a" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="CinemaPot" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
 
+    <!-- Structured Data for Search Engines & AI Agents -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://cinema-pot.vercel.app/#organization",
+            "name": "CinemaPot",
+            "url": "https://cinema-pot.vercel.app/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://cinema-pot.vercel.app/icons/icon-512.png",
+              "width": 512,
+              "height": 512
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://cinema-pot.vercel.app/#website",
+            "name": "CinemaPot",
+            "alternateName": ["Cinema Pot", "CinemaPot Streaming"],
+            "url": "https://cinema-pot.vercel.app/",
+            "description": "Discover and stream trending movies, TV series, and regional-language cinema in a fast, installable Progressive Web App.",
+            "publisher": {
+              "@id": "https://cinema-pot.vercel.app/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://cinema-pot.vercel.app/browse?q={search_term_string}&type=all"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://cinema-pot.vercel.app/#webapp",
+            "name": "CinemaPot",
+            "url": "https://cinema-pot.vercel.app/",
+            "applicationCategory": "EntertainmentApplication",
+            "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+            "browserRequirements": "Requires JavaScript and modern web browser",
+            "description": "Installable streaming catalog PWA for movies, TV series, multi-language exploration, and personal watch history.",
+            "screenshot": [
+              "https://cinema-pot.vercel.app/screenshots/desktop.png",
+              "https://cinema-pot.vercel.app/screenshots/mobile.png"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        ]
+      }
+    </script>
+
     <!-- Resource Preconnect & DNS-Prefetch for Fast Video Streaming & Low Buffering -->
-    <link rel="preconnect" href="https://vidlink.pro" crossorigin />
-    <link rel="dns-prefetch" href="https://vidlink.pro" />
-    <link rel="preconnect" href="https://vidsrc.su" crossorigin />
-    <link rel="dns-prefetch" href="https://vidsrc.su" />
-    <link rel="preconnect" href="https://vidcore.org" crossorigin />
-    <link rel="dns-prefetch" href="https://vidcore.org" />
-    <link rel="preconnect" href="https://vidsrc.pm" crossorigin />
-    <link rel="dns-prefetch" href="https://vidsrc.pm" />
-    <link rel="preconnect" href="https://www.2embed.cc" crossorigin />
-    <link rel="dns-prefetch" href="https://www.2embed.cc" />
     <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
     <link rel="dns-prefetch" href="https://image.tmdb.org" />
     <link rel="preconnect" href="https://api.themoviedb.org" crossorigin />
     <link rel="dns-prefetch" href="https://api.themoviedb.org" />
+    <link rel="dns-prefetch" href="https://vidlink.pro" />
+    <link rel="dns-prefetch" href="https://vidsrc.su" />
+    <link rel="dns-prefetch" href="https://www.2embed.cc" />
+    <link rel="dns-prefetch" href="https://vidsrc.to" />
   </head>
-  <body>
-    <div id="root"></div>
+  <body style="background:#0a0a0a;color:#ffffff;">
+    <div id="root">
+      <!-- Initial Branded Splash before React mounts -->
+      <div
+        aria-label="Loading CinemaPot"
+        style="min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0a0a0a;font-family:system-ui,-apple-system,sans-serif;"
+      >
+        <img src="/icons/icon-192.png" alt="CinemaPot" width="64" height="64" style="border-radius:16px;" />
+        <div style="font-size:20px;font-weight:900;font-style:italic;letter-spacing:-0.04em;color:#ffffff;">
+          CINEMA<span style="color:#dc2626;">POT</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Crawl & AI Agent Summary for Non-JS Environments -->
+    <noscript>
+      <main style="max-width:760px;margin:40px auto;padding:24px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
+        <h1>CinemaPot &mdash; Stream Movies &amp; TV Series</h1>
+        <p>
+          CinemaPot is a cross-platform Progressive Web App for discovering and watching trending movies,
+          TV series, and multi-language cinema including Malayalam, Hindi, Tamil, Telugu, Kannada,
+          English, Korean, and Japanese titles.
+        </p>
+        <nav aria-label="CinemaPot Sections">
+          <ul>
+            <li><a href="/browse?type=movie">Browse Movies</a></li>
+            <li><a href="/browse?type=tv">Browse TV Series</a></li>
+            <li><a href="/browse?sort=trending">Trending Now</a></li>
+            <li><a href="/browse?sort=new">New &amp; Popular</a></li>
+            <li><a href="/languages">Explore by Language</a></li>
+            <li><a href="/llms.txt">AI Agent Guide (llms.txt)</a></li>
+          </ul>
+        </nav>
+      </main>
+    </noscript>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

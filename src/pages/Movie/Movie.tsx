@@ -10,6 +10,7 @@ import Details from "./components/Details";
 import { STREAM_SERVERS, getDefaultServerIndex, savePreferredServerIndex } from "./components/servers";
 import ServerSelect from "./components/ServerSelect";
 import Skeleton from "../../components/common/Skeleton";
+import { useSEO } from "../../hooks/useSEO";
 
 const Movie = () => {
   const { id } = useParams<{ id: string }>();
@@ -22,6 +23,43 @@ const Movie = () => {
   const [related, setRelated] = useState<MovieDetails[]>([]);
   const [loading, setLoading] = useState(true);
   const [server, setServer] = useState(getDefaultServerIndex);
+
+  const movieTitle = movie?.title || movie?.original_title;
+  const moviePoster = movie?.backdrop_path
+    ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`
+    : movie?.poster_path
+      ? `https://image.tmdb.org/t/p/w780${movie.poster_path}`
+      : null;
+
+  useSEO({
+    title: movieTitle ? `Watch ${movieTitle} - CinemaPot` : "Watch Movie - CinemaPot",
+    description:
+      movie?.overview ||
+      "Stream movies online on CinemaPot with multiple fast servers and watch history tracking.",
+    path: id ? `/watch/movie/${id}` : "/browse?type=movie",
+    image: moviePoster,
+    type: "video.movie",
+    structuredData: movieTitle
+      ? {
+          "@context": "https://schema.org",
+          "@type": "Movie",
+          name: movieTitle,
+          description: movie?.overview || undefined,
+          image: moviePoster || undefined,
+          datePublished: movie?.release_date || undefined,
+          ...(movie?.vote_average
+            ? {
+                aggregateRating: {
+                  "@type": "AggregateRating",
+                  ratingValue: Number(movie.vote_average.toFixed(1)),
+                  bestRating: 10,
+                  ratingCount: movie.vote_count || 1,
+                },
+              }
+            : {}),
+        }
+      : null,
+  });
 
   const handleSelectServer = (idx: number) => {
     setServer(idx);

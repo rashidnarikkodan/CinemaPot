@@ -10,6 +10,7 @@ import MovieCard from "../../components/movie/MovieCard";
 import Skeleton from "../../components/common/Skeleton";
 import type { MovieDetails } from "../../types/movie";
 import { ROW_CONFIG } from "../../config/rowConfig";
+import { useSEO } from "../../hooks/useSEO";
 
 // ─── Company Banner ───────────────────────────────────────────────────────────
 
@@ -157,6 +158,35 @@ const Browse = () => {
   const companyName = searchParams.get("company_name") || "Production Company";
 
   const isCompanyMode = Boolean(companyId);
+
+  const seoTitle = isCompanyMode
+    ? `${companyName} Movies - CinemaPot`
+    : query
+      ? `Search "${query}" - CinemaPot`
+      : sort === "history"
+        ? "Recently Watched - CinemaPot"
+        : sort === "trending"
+          ? "Trending Now - CinemaPot"
+          : sort === "new"
+            ? "New & Popular Releases - CinemaPot"
+            : sort === "top"
+              ? `${type === "tv" ? "Top Series" : "Top Rated Movies"} - CinemaPot`
+              : `${type === "tv" ? "TV Series" : type === "all" ? "Movies & Series" : "Movies"} - CinemaPot`;
+
+  const seoDescription = isCompanyMode
+    ? `Browse movies produced by ${companyName} on CinemaPot.`
+    : query
+      ? `Search results for "${query}" across movies, series, and studios on CinemaPot.`
+      : `Explore ${seoTitle.replace(" - CinemaPot", "").toLowerCase()} on CinemaPot.`;
+
+  const seoPath = `/browse${searchParams.toString() ? `?${searchParams.toString()}` : ""}`;
+
+  useSEO({
+    title: seoTitle,
+    description: seoDescription,
+    path: seoPath,
+    noindex: sort === "history" || Boolean(query),
+  });
 
   // ── Data fetcher ──────────────────────────────────────────────────────────
 

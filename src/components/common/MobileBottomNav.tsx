@@ -12,10 +12,12 @@ import {
   Sparkles,
   ChevronRight,
   Globe2,
+  Download,
 } from "lucide-react";
 import CinemaPotIcon from "./CinemaPotIcon";
 import SearchModal from "./Search";
 import { POPULAR_LANGUAGES } from "../../config/languages";
+import { usePWA } from "../../context/pwaContext";
 
 const MobileBottomNav = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -25,6 +27,15 @@ const MobileBottomNav = () => {
 
   const location = useLocation();
   const navigate = useNavigate();
+  const { canInstall, promptInstall } = usePWA();
+
+  const routeKey = `${location.pathname}${location.search}`;
+  const [prevRouteKey, setPrevRouteKey] = useState(routeKey);
+  if (prevRouteKey !== routeKey) {
+    setPrevRouteKey(routeKey);
+    setIsMenuOpen(false);
+    setDragOffset(0);
+  }
 
   const openMenu = () => {
     setIsMenuOpen(true);
@@ -68,11 +79,15 @@ const MobileBottomNav = () => {
     }
   }, [isMenuOpen]);
 
-  // Close sheet modal automatically on route change
+  // Close sheet modal on Escape key for keyboard accessibility
   useEffect(() => {
-    setIsMenuOpen(false);
-    setDragOffset(0);
-  }, [location.pathname, location.search]);
+    if (!isMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeMenu();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMenuOpen]);
 
   // Touch gesture handlers for dragging the bottom sheet down to close
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -355,6 +370,12 @@ const MobileBottomNav = () => {
               onClick={() => handleNavigate("/browse?sort=trending")}
               role="button"
               tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleNavigate("/browse?sort=trending");
+                }
+              }}
               className={`flex items-center justify-between p-3 rounded-2xl border transition-all cursor-pointer active:scale-98 ${location.pathname === "/browse" && location.search.includes("sort=trending")
                   ? "bg-blue-500/15 text-white border-blue-500/30"
                   : "bg-white/[0.03] border-white/5 text-zinc-300 hover:bg-white/[0.08]"
@@ -371,6 +392,28 @@ const MobileBottomNav = () => {
               </div>
               <ChevronRight size={16} className="text-zinc-600" />
             </div>
+
+            {canInstall && (
+              <button
+                type="button"
+                onClick={() => {
+                  closeMenu();
+                  promptInstall();
+                }}
+                className="w-full flex items-center justify-between p-3 rounded-2xl border border-red-500/30 bg-red-600/15 text-white hover:bg-red-600/25 transition-all cursor-pointer active:scale-98 text-left"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-xl bg-red-600/25 text-red-400">
+                    <Download size={18} />
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-white">Install CinemaPot App</div>
+                    <div className="text-[11px] text-zinc-300">Add to home screen for app mode</div>
+                  </div>
+                </div>
+                <ChevronRight size={16} className="text-red-300" />
+              </button>
+            )}
           </div>
         </div>
       </div>
