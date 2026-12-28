@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1119 1119" role="img" aria-label="CinemaPot">
+  <rect width="1119" height="1119" fill="#C93B3B"/>
+  <g fill="#333333">
+    <!-- knob -->
+    <path d="M490 300L472 210C469 192 482 182 500 182H614C634 182 643 194 639 212L622 300Z"/>
+    <!-- lid -->
+    <path d="M177 420C185 390 215 368 270 352C350 320 430 298 556 298C682 298 762 320 842 352C897 368 927 390 935 420Z"/>
+    <!-- body and handles -->
+    <path d="M145 440H968V470L1068 441C1090 436 1106 448 1106 470V500C1106 512 1098 520 1086 521L1055 521L968 582V838C968 866 955 888 930 910C880 955 800 981 700 981H420C320 981 235 955 184 910C158 887 145 865 145 838V610C140 590 125 570 100 556L52 522H34C16 521 7 509 7 494V466C7 446 22 436 45 441L145 470Z"/>
+  </g>
+  <g fill="#C93B3B">
+    <!-- lid highlights -->
+    <path d="M495 205L502 241M213 402L252 382" fill="none" stroke="#C93B3B" stroke-width="17" stroke-linecap="round"/>
+    <!-- side ticks -->
+    <rect x="157" y="638" width="23" height="25"/><rect x="157" y="678" width="23" height="25"/><rect x="157" y="718" width="23" height="25"/><rect x="157" y="757" width="23" height="25"/><rect x="157" y="796" width="23" height="25"/><rect x="932" y="638" width="23" height="25"/><rect x="932" y="678" width="23" height="25"/><rect x="932" y="718" width="23" height="25"/><rect x="932" y="757" width="23" height="25"/><rect x="932" y="796" width="23" height="25"/>
+    <!-- film reel -->
+    <g transform="translate(551 708) scale(1.38) translate(-551 -708)">
+      <circle cx="551" cy="708" r="162" fill="none" stroke="#C93B3B" stroke-width="15"/>
+      <circle cx="551" cy="708" r="137"/>
+    </g>
+  </g>
+  <g fill="#333333" transform="translate(551 708) scale(1.38) translate(-551 -708)"><ellipse cx="551.0" cy="622.0" rx="27" ry="39" transform="rotate(-90 551.0 622.0)"/><ellipse cx="625.5" cy="665.0" rx="27" ry="39" transform="rotate(-30 625.5 665.0)"/><ellipse cx="625.5" cy="751.0" rx="27" ry="39" transform="rotate(30 625.5 751.0)"/><ellipse cx="551.0" cy="794.0" rx="27" ry="39" transform="rotate(90 551.0 794.0)"/><ellipse cx="476.5" cy="751.0" rx="27" ry="39" transform="rotate(150 476.5 751.0)"/><ellipse cx="476.5" cy="665.0" rx="27" ry="39" transform="rotate(210 476.5 665.0)"/><circle cx="551" cy="708" r="47"/></g>
+</svg>

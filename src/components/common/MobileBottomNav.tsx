@@ -13,6 +13,7 @@ import {
   ChevronRight,
   Globe2,
 } from "lucide-react";
+import CinemaPotIcon from "./CinemaPotIcon";
 import SearchModal from "./Search";
 import { POPULAR_LANGUAGES } from "../../config/languages";
 
@@ -233,8 +234,8 @@ const MobileBottomNav = () => {
               onClick={() => handleNavigate("/")}
               className="flex items-center gap-2.5 cursor-pointer active:scale-95 transition-transform"
             >
-              <div className="h-7 w-7 rounded-lg overflow-hidden shadow-md shadow-red-950/40">
-                <img src="/favicon.png" alt="" className="w-full h-full object-cover" />
+              <div className="h-8 w-8 shrink-0">
+                <CinemaPotIcon variant="inverted" className="w-full h-full" aria-hidden={true} />
               </div>
               <span className="text-lg font-black tracking-tighter text-white uppercase italic">
                 CINEMA<span className="text-red-600">POT</span>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { Search } from "lucide-react";
+import CinemaPotIcon from "./CinemaPotIcon";
 import SearchModal from "./Search";
 
 const Header = () => {
@@ -30,13 +31,8 @@ const Header = () => {
             tabIndex={0}
             aria-label="CinemaPot Home"
           >
-            <div className="h-7 w-7 rounded-lg overflow-hidden shadow-md shadow-red-950/40 shrink-0">
-              <img
-                src="/favicon.png"
-                alt=""
-                className="w-full h-full object-cover"
-                aria-hidden="true"
-              />
+            <div className="h-8 w-8 shrink-0">
+              <CinemaPotIcon variant="inverted" className="w-full h-full" aria-hidden={true} />
             </div>
             <span className="text-base font-black tracking-tighter text-white uppercase italic">
               CINEMA<span className="text-red-600">POT</span>
@@ -56,13 +52,8 @@ const Header = () => {
               onKeyDown={(e) => e.key === "Enter" && navigate("/")}
               aria-label="CinemaPot Home"
             >
-              <div className="relative flex h-8 w-8 items-center justify-center rounded-sm overflow-hidden">
-                <img
-                  src="/favicon.png"
-                  alt=""
-                  className="h-full w-full object-cover"
-                  aria-hidden="true"
-                />
+              <div className="relative flex h-9 w-9 items-center justify-center shrink-0">
+                <CinemaPotIcon variant="inverted" className="h-full w-full" aria-hidden={true} />
               </div>
               <span className="text-xl font-black tracking-tighter text-white uppercase italic">
                 CINEMA<span className="text-red-600">POT</span>
